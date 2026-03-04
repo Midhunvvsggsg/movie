@@ -1,0 +1,12 @@
+{
+    "pythonPath": "/usr/bin/python3",
+    "extraPaths": [
+        "/home/vector/.local/lib/python3.13/site-packages",
+        "/home/vector/movie"
+    ],
+    "executionEnvironments": [
+        {
+            "root": "."
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTicket - Book Movies</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">CineTicket</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#theaters">Theaters</a>
+        </div>
+        <div class="nav-actions" id="auth-section">
+            <a href="login.html" class="btn btn-outline">Log In</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Premiere</span>
+            <h1>Dune: Part Two</h1>
+            <p>Paul Atreides unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family.</p>
+            <a href="#" class="btn btn-primary">Book Tickets</a>
+        </div>
+    </section>
+
+    <!-- Recommended Movies -->
+    <section class="section-container" id="movies">
+        <div class="section-header">
+            <h2 class="section-title">Recommended Movies</h2>
+        </div>
+        
+        <div class="movies-grid" id="recommended-movies">
+            <!-- Movie cards will be injected here via JS -->
+            <!-- Skeleton View -->
+            <div class="movie-card skeleton">
+                <div class="movie-poster-container"></div>
+                <div class="movie-info" style="height: 80px;"></div>
+            </div>
+            <div class="movie-card skeleton">
+                <div class="movie-poster-container"></div>
+                <div class="movie-info" style="height: 80px;"></div>
+            </div>
+            <div class="movie-card skeleton">
+                <div class="movie-poster-container"></div>
+                <div class="movie-info" style="height: 80px;"></div>
+            </div>
+            <div class="movie-card skeleton">
+                <div class="movie-poster-container"></div>
+                <div class="movie-info" style="height: 80px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">CineTicket</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 CineTicket. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

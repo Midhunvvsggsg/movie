@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - CineTicket</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">CineTicket</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card" style="text-align: center;">
+            <div style="font-size: 4rem; color: #4ade80; margin-bottom: 1rem;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="auth-title" style="margin-bottom: 0.5rem;">Booking Confirmed!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Your tickets have been successfully booked.</p>
+
+            <div
+                style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: var(--border-radius-md); text-align: left; margin-bottom: 2rem;">
+                <p><strong>Booking ID:</strong> <span id="b-id">...</span></p>
+                <p><strong>Movie:</strong> <span id="b-movie">...</span></p>
+                <p><strong>Theater:</strong> <span id="b-theater">...</span></p>
+                <p><strong>Seats:</strong> <span id="b-seats">...</span></p>
+                <p><strong>Total Amount:</strong> <span id="b-price">...</span></p>
+            </div>
+
+            <a href="index.html" class="btn btn-primary" style="width: 100%;">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingId = urlParams.get('id');
+
+            if (!bookingId) return;
+
+            try {
+                // Fetch the booking details
+                // Simple implementation requires us to get all bookings for user
+                const response = await fetch(`${window.API_BASE_URL}/bookings/`, {
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (response.ok) {
+                    const bookings = await response.json();
+                    const b = bookings.find(x => x.id == bookingId);
+                    if (b) {
+                        document.getElementById('b-id').textContent = b.id;
+                        document.getElementById('b-movie').textContent = b.showtime.movie.title;
+                        document.getElementById('b-theater').textContent = `${b.showtime.screen.theater.name} - ${b.showtime.screen.name}`;
+
+                        const seatsStr = b.seats.map(s => `${s.seat.row}${s.seat.number}`).join(', ');
+                        document.getElementById('b-seats').textContent = seatsStr;
+
+                        document.getElementById('b-price').textContent = `$${(b.total_amount_cents / 100).toFixed(2)}`;
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        });
+    </script>
+</body>
+
+</html>
